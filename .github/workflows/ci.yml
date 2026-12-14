@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  TOOLCHAIN: nightly-2026-11-13
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plum-repo
+          persist-credentials: false
+      - name: no private keys in the tree
+        run: |
+          if grep -rIl --exclude-dir=.git --exclude-dir=target -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' plum-repo; then
+            echo "::error::a private key is in the repository"; exit 1
+          fi
