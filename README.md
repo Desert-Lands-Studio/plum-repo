@@ -11,12 +11,14 @@ os/latest/                     the system update (`update-manifest.txt`, kernel,
                                not published at the moment, `ppm upgrade-os` reports no update until it is
 ```
 
-On a PlumOS machine:
+On a PlumOS machine this repository is the default: the address is one file of the system, `/System/Config/ppm/repo`
+(in the style of FreeBSD's `FreeBSD.conf`; it can list mirrors). To use another repository, write it to
+`/Data/Config/ppm/repo` with `ppm set-repo <url>`.
 
 ```
-ppm set-repo https://raw.githubusercontent.com/Desert-Lands-Studio/plum-repo/main
 ppm fetch-index
 ppm install calc
+ppm install clang     # also: llc, opt, git, cargo
 ppm upgrade-os        # when an update is published: puts it in the inactive system slot; restart to try it
 ```
 
