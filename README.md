@@ -19,6 +19,7 @@ On a PlumOS machine this repository is the default: the address is one file of t
 ppm fetch-index
 ppm install calc
 ppm install clang     # also: llc, opt, git, cargo
+ppm install clangd    # C and C++ language server for Spectra (brings clang)
 ppm upgrade-os        # when an update is published: puts it in the inactive system slot; restart to try it
 ```
 
